@@ -86,13 +86,15 @@ def register_chat_callbacks(app, chatbot: WaterQualityChatbot):
         Output("analyze-button-text", "children"),
         [Input("sidebar-send-button", "n_clicks"),
          Input("sidebar-clear-button", "n_clicks"),
-         Input("analyze-chart-btn", "n_clicks")],
+         Input("analyze-chart-btn", "n_clicks"),
+         Input({"type": "suggested-question", "index": dash.dependencies.ALL}, "n_clicks")],
         [State("sidebar-chat-input", "value"),
          State("sidebar-chat-messages", "children"),
-         State("global-chart-context", "data")],
+         State("global-chart-context", "data"),
+         State({"type": "suggested-question", "index": dash.dependencies.ALL}, "children")],
         prevent_initial_call=True
     )
-    def handle_chat_interaction(n_send, n_clear, n_analyze, user_input, current_messages, chart_context):
+    def handle_chat_interaction(n_send, n_clear, n_analyze, suggested_clicks, user_input, current_messages, chart_context, question_texts):
         """Handle chat interactions with loading states."""
         ctx = dash.callback_context
         if not ctx.triggered:
@@ -100,6 +102,16 @@ def register_chat_callbacks(app, chatbot: WaterQualityChatbot):
 
         trigger_id = ctx.triggered[0]["prop_id"].split(".")[0]
         chart_context = chart_context or {}
+        
+        # Handle suggested question clicks
+        if trigger_id.startswith('{"type": "suggested-question"'):
+            # Extract the index from the trigger_id
+            import json
+            trigger_data = json.loads(trigger_id.split(".")[0])
+            index = trigger_data["index"]
+            if index < len(question_texts):
+                return (current_messages, question_texts[index], False, False, False, False, "Send", "Analyze Chart")
+            return (current_messages, "", False, False, False, False, "Send", "Analyze Chart")
 
         if trigger_id == "sidebar-clear-button":
             return (chat_sidebar._get_welcome_message("Dashboard"), "", False, False, False, False, "Send", "Analyze Chart")
@@ -236,30 +248,6 @@ Try asking a specific question about the data!"""
         
         return (current_messages, user_input, False, False, False, False, "Send", "Analyze Chart")
     
-    # Callback for suggested question clicks
-    @app.callback(
-        Output("sidebar-chat-input", "value"),
-        [Input({"type": "suggested-question", "index": dash.dependencies.ALL}, "n_clicks")],
-        [State({"type": "suggested-question", "index": dash.dependencies.ALL}, "children")],
-        prevent_initial_call=True
-    )
-    def handle_suggested_question_click(n_clicks_list, question_texts):
-        """Handle clicks on suggested questions."""
-        ctx = dash.callback_context
-        if not ctx.triggered:
-            return ""
-        
-        # Get the clicked button's text
-        trigger_id = ctx.triggered[0]["prop_id"]
-        if trigger_id and "n_clicks" in trigger_id:
-            # Extract the index from the trigger_id
-            import json
-            trigger_data = json.loads(trigger_id.split(".")[0])
-            index = trigger_data["index"]
-            if index < len(question_texts):
-                return question_texts[index]
-        
-        return ""
     
     # Mark callbacks as registered
     app._chat_callbacks_registered = True

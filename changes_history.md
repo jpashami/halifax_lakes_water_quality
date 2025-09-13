@@ -1,5 +1,27 @@
 # Change Log
 
+## [0.2.4] Duplicate Callback Fix
+
+- Date: 2025-01-13
+- Author: AI assistant
+- Context: Fixed duplicate callback output error that was preventing the application from running properly.
+
+### Problem
+- **Duplicate Callback Output Error**: Two callbacks were trying to output to the same `sidebar-chat-input.value`, causing a Dash error: "Output 0 (sidebar-chat-input.value) is already in use"
+
+### Solution
+- **Combined Callbacks**: Merged the `handle_suggested_question_click` callback into the main `handle_chat_interaction` callback
+- **Single Input/Output**: Now all chat interactions (send, clear, analyze, suggested questions) are handled by one unified callback
+- **Maintained Functionality**: All features work exactly the same, but without the duplicate output conflict
+
+### How It Works
+- The main callback now accepts inputs from both regular chat buttons and suggested question buttons
+- Uses `dash.callback_context` to determine which button was clicked
+- Handles suggested question clicks by extracting the question text and populating the input field
+- Eliminates the duplicate output error while preserving all interactive features
+
+---
+
 ## [0.2.3] Chart Display and Interactive Features
 
 - Date: 2025-09-13
