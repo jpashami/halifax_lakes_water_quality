@@ -1,0 +1,12 @@
+single_sample_threshold: 70
+geometric_mean_threshold: 35
+gm_window_samples: 5
+gm_window_days: 30
+swim_season_months: [5, 6, 7, 8, 9]
+units_expected: CFU/100mL
+date_column: SAMPLING_DATE
+beach_name_column: BEACH_NAME
+closure_flag_column: BEACH_CLOSURE_FLAG
+
+
+
