@@ -40,6 +40,20 @@ class ChatSidebar:
             dbc.Offcanvas: The chat sidebar component
         """
         return dbc.Offcanvas([
+            # Resize handle
+            html.Div(
+                id="sidebar-resize-handle",
+                style={
+                    "position": "absolute",
+                    "left": "0",
+                    "top": "0",
+                    "width": "4px",
+                    "height": "100%",
+                    "background": "#007bff",
+                    "cursor": "col-resize",
+                    "zIndex": "1000"
+                }
+            ),
             # Header
             dbc.Row([
                 dbc.Col([
@@ -230,14 +244,33 @@ class ChatSidebar:
         if not chart_data or not chart_data.get("figure"):
             return html.Div()
         
+        # Generate unique IDs for this chart
+        chart_id = f"chart-{id(chart_data)}"
+        expand_btn_id = f"expand-chart-{id(chart_data)}"
+        
         return dbc.Card([
             dbc.CardHeader([
-                html.H6(chart_data.get("title", "Chart"), className="mb-0", style={"fontSize": "0.9rem"})
+                dbc.Row([
+                    dbc.Col([
+                        html.H6(chart_data.get("title", "Chart"), className="mb-0", style={"fontSize": "0.9rem"})
+                    ], width=10),
+                    dbc.Col([
+                        dbc.Button(
+                            "⛶",  # Expand icon
+                            id=expand_btn_id,
+                            size="sm",
+                            color="outline-secondary",
+                            className="p-1",
+                            style={"fontSize": "0.7rem", "minWidth": "25px", "height": "25px"}
+                        )
+                    ], width=2, className="text-end")
+                ])
             ], className="py-2"),
             dbc.CardBody([
                 dcc.Graph(
+                    id=chart_id,
                     figure=chart_data["figure"],
-                    config={"displayModeBar": False, "responsive": True},
+                    config={"displayModeBar": True, "responsive": True, "displaylogo": False},
                     style={"height": "300px"}
                 )
             ], className="py-2")
@@ -263,7 +296,7 @@ class ChatSidebar:
                     id={"type": "suggested-question", "index": i},
                     size="sm",
                     color="outline-primary",
-                    className="me-1 mb-1",
+                    className="me-1 mb-1 suggested-question-btn",
                     style={"fontSize": "0.8rem", "textAlign": "left", "whiteSpace": "normal"}
                 )
             )
@@ -370,3 +403,5 @@ clientside_callback(
     State("sidebar-send-button", "n_clicks"),
     State("sidebar-chat-input", "value")
 )
+
+

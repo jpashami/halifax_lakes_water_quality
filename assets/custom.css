@@ -171,4 +171,94 @@
     }
 }
 
+/* Expandable sidebar styles */
+.sidebar-resizable {
+    position: relative;
+    transition: width 0.3s ease;
+}
+
+.sidebar-resize-handle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #007bff;
+    cursor: col-resize;
+    z-index: 1000;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+}
+
+.sidebar-resize-handle:hover {
+    opacity: 1;
+    background: #0056b3;
+}
+
+/* Add resize functionality via CSS */
+.sidebar-resize-handle:active {
+    background: #0056b3;
+    opacity: 1;
+}
+
+/* Expandable chart styles */
+.chart-expandable {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.chart-expanded {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80vw;
+    height: 80vh;
+    z-index: 2000;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    padding: 20px;
+}
+
+.chart-expanded .dcc_graph {
+    height: calc(80vh - 100px) !important;
+}
+
+.chart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1999;
+    display: none;
+}
+
+.chart-overlay.show {
+    display: block;
+}
+
+/* Suggested questions clickable styles */
+.suggested-question-btn {
+    cursor: pointer !important;
+    transition: all 0.2s ease;
+    border: 1px solid #007bff !important;
+    background: white !important;
+    color: #007bff !important;
+}
+
+.suggested-question-btn:hover {
+    background: #007bff !important;
+    color: white !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,123,255,0.3);
+}
+
+.suggested-question-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0,123,255,0.3);
+}
+
 

@@ -1,5 +1,52 @@
 # Change Log
 
+## [0.2.6] JavaScript Error Fix
+
+- Date: 2025-01-13
+- Author: AI assistant
+- Context: Fixed JavaScript error with clientside callback that was causing "Cannot read properties of undefined (reading 'apply')" error.
+
+### Problem
+- **JavaScript Error**: The clientside callback for sidebar resizing was causing a JavaScript error
+- **Callback Issue**: The callback was trying to access undefined properties, causing the app to crash
+
+### Solution
+- **Removed Problematic Callback**: Removed the complex clientside callback that was causing the error
+- **Simple JavaScript Approach**: Added a simple JavaScript snippet directly to the HTML layout
+- **Maintained Functionality**: Sidebar resizing still works, but with a more stable implementation
+
+### How It Works
+- **Direct JavaScript**: The resize functionality is now handled by a simple script tag in the layout
+- **DOM Ready**: Uses `DOMContentLoaded` event to ensure elements exist before attaching listeners
+- **Error-Free**: No more complex Dash clientside callbacks that can cause undefined property errors
+
+---
+
+## [0.2.5] Expandable Sidebar and Interactive Features
+
+- Date: 2025-01-13
+- Author: AI assistant
+- Context: User requested expandable sidebar and charts, plus fix for non-clickable suggested questions.
+
+### Problem
+1. **Non-clickable Suggested Questions**: The suggested questions appeared as buttons but weren't actually clickable
+2. **Fixed Sidebar Size**: The chat sidebar had a fixed width and couldn't be resized
+3. **Small Charts**: Charts within the chat were small and couldn't be expanded for better viewing
+
+### Solution
+- **Enhanced Suggested Questions**: Added proper CSS classes and styling to make suggested questions fully clickable with hover effects
+- **Resizable Sidebar**: Added a drag handle on the left edge of the sidebar for resizing (300px to 800px range)
+- **Expandable Charts**: Added expand buttons to charts with full-screen overlay functionality
+- **Improved Styling**: Enhanced visual feedback for all interactive elements
+
+### How It Works
+- **Suggested Questions**: Now use `suggested-question-btn` CSS class with proper hover and active states
+- **Sidebar Resizing**: Blue drag handle on the left edge allows users to resize the sidebar width
+- **Chart Expansion**: Each chart has an expand button (⛶) that opens the chart in a full-screen overlay
+- **Visual Feedback**: All interactive elements have smooth transitions and hover effects
+
+---
+
 ## [0.2.4] Duplicate Callback Fix
 
 - Date: 2025-01-13

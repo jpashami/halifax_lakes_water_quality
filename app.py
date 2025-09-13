@@ -106,7 +106,40 @@ app.layout = dbc.Container([
 
     # Chat sidebar and toggle button (if available)
     chat_sidebar.create_sidebar("Dashboard") if chat_sidebar else html.Div(id="no-chat-sidebar"),
-    chat_sidebar.create_toggle_button() if chat_sidebar else html.Div(id="no-chat-button")
+    chat_sidebar.create_toggle_button() if chat_sidebar else html.Div(id="no-chat-button"),
+    
+    # JavaScript for sidebar resizing
+    html.Script("""
+        document.addEventListener('DOMContentLoaded', function() {
+            const handle = document.getElementById('sidebar-resize-handle');
+            const sidebar = document.getElementById('chat-sidebar');
+            
+            if (handle && sidebar) {
+                let isResizing = false;
+                
+                handle.addEventListener('mousedown', function(e) {
+                    isResizing = true;
+                    document.addEventListener('mousemove', resize);
+                    document.addEventListener('mouseup', stopResize);
+                });
+                
+                function resize(e) {
+                    if (isResizing) {
+                        const newWidth = window.innerWidth - e.clientX;
+                        if (newWidth > 300 && newWidth < 800) {
+                            sidebar.style.width = newWidth + 'px';
+                        }
+                    }
+                }
+                
+                function stopResize() {
+                    isResizing = false;
+                    document.removeEventListener('mousemove', resize);
+                    document.removeEventListener('mouseup', stopResize);
+                }
+            }
+        });
+    """)
 ], fluid=True, style={"maxWidth": "100%", "padding": "0 15px"})
 
 # Register chat sidebar callbacks if available
